@@ -93,9 +93,9 @@ function Convert-InputToTyped([string]$Raw, $OriginalVal) {
         # El usuario puede introducir valores separados por coma
         $items = $trimmed -split ',' | ForEach-Object { $_.Trim().Trim('"').Trim("'") }
         if ($OriginalVal.Count -gt 0 -and $OriginalVal[0] -is [int]) {
-            return @($items | ForEach-Object { [int]$_ })
+            return , @($items | ForEach-Object { [int]$_ })
         }
-        return @($items)
+        return , @($items)
     }
     return $trimmed
 }
